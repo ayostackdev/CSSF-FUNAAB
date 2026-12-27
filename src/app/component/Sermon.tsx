@@ -135,14 +135,14 @@ export default function SermonsMedia({ serverSermons = [], serverWorship = [], s
             {mediaData[activeTab]?.map((item, idx) => (
               <div key={idx} className="sermon-card-animated bg-white shadow-lg rounded-2xl overflow-hidden">
                 {item.type === "video" && (
-                  <div className="aspect-video">
+                  <div className="relative w-full aspect-video bg-black">
                     <iframe
-                      width="100%"
-                      height="100%"
                       src={`https://www.youtube.com/embed/${item.id}`}
                       title={item.title}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
-                      className="border-none"
+                      className="absolute inset-0 h-full w-full border-0"
                     />
                   </div>
                 )}
